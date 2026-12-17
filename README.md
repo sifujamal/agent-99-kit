@@ -7,7 +7,7 @@ Tukar klip mentah dari telefon kepada video bisnes 9:16 yang siap terbit, bawah 
 
 | Dibuka | Ditutup | Tempoh |
 |---|---|---|
-| 11:41 pagi, 17 Disember 2026 | **3:41 petang, 17 Disember 2026** | 4 jam 0 minit |
+| 11:41 pagi, 17 Disember 2026 | **3:41 petang, 17 Disember 2026** | 4 jam |
 
 Waktu Malaysia. Kit ini berkunci masa. Selepas waktu tutup, arahan dan enjin tidak boleh dibuka lagi.
 
