@@ -1,6 +1,9 @@
 # Changelog
 
+## v2.0 · 17 Dis 2026
+- Kit kini untuk Agent 999: Agent Creator. Arahan agent v1.2 (Edisi Kit).
+- Semakan status sebelum setiap balasan, supaya chat yang sudah berjalan turut berhenti selepas waktu tutup.
+- Kit Agent 99: Editor Video dikeluarkan.
+
 ## v1.0 · 17 Dis 2026
-- Kit pertama Agent 99: Editor Video, Edisi Sabah.
-- Arahan agent v1.4 (Edisi Kit), enjin edit 9 style, panduan style dan pelan.
-- Berkunci masa: waktu dan kunci sesi disemak setiap kali kit dijalankan.
+- Kit pertama: Agent 99, Editor Video.

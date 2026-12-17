@@ -1,42 +1,32 @@
 #!/usr/bin/env python3
-"""agent99.py: pembuka Kit Agent 99, Editor Video. Hak cipta Sifubad.AI.
+"""agent999.py: pembuka Kit Agent 999, Agent Creator. Hak cipta Sifubad.AI.
 
 Yang fail ini buat:
   - Semak waktu sebenar dan kunci sesi di GitHub setiap kali dijalankan.
-  - Dalam tempoh dibuka: buka arahan dan enjin edit, kemudian jalankan.
+  - Dalam tempoh dibuka: buka arahan agent.
   - Selepas tempoh tamat: berhenti.
 Yang fail ini tidak buat: tidak menghantar data, tidak membaca fail peribadi, tidak memadam fail pengguna.
 
-  mula KOD                   buka agent dan papar arahan kerja
-  status                     baki masa
-  panduan pelan              semua medan fail pelan
-  panduan style [NAMA]       padanan jenis video, atau tetapan satu style
-  panduan contoh [NAMA]      contoh pelan siap
-  baca, rangka, semak, draf, siap, gambar, grid, lagu, style      arahan enjin
+  mula KOD        buka agent dan papar arahan kerja
+  status KOD      semak sama ada kit masih dibuka, dan baki masa
 """
-import atexit
 import datetime
 import email.utils
 import hashlib
 import hmac
-import importlib.abc
-import importlib.util
-import io
 import json
+import lzma
 import os
 import shutil
 import subprocess
 import sys
-import tarfile
 import tempfile
 import time
 import urllib.request
 
 REPO = "https://github.com/sifujamal/agent-99-kit"
 RUMAH = os.path.dirname(os.path.abspath(__file__))
-FAIL_KOD = os.path.join(RUMAH, ".kod")
 PELAYAN_WAKTU = ("https://pypi.org/simple/pip/", "https://registry.npmjs.org/", "https://github.com/robots.txt")
-ENJIN = ("baca", "rangka", "semak", "draf", "siap", "gambar", "grid", "lagu", "style")
 BULAN = "Januari Februari Mac April Mei Jun Julai Ogos September Oktober November Disember".split()
 
 
@@ -86,7 +76,7 @@ def ambil_sesi():
                     return json.load(f)
             ralat = r.stderr.lower()
             if any(x in ralat for x in ("remote branch", "not found", "could not read username", "authentication failed", "terminal prompts disabled")):
-                raise Berhenti(3, "TAMAT. Tempoh penggunaan Agent 99 sudah berakhir. Hubungi Sifubad.AI untuk akses seterusnya.")
+                raise Berhenti(3, "TAMAT. Tempoh penggunaan Agent 999 sudah berakhir. Hubungi Sifubad.AI untuk akses seterusnya.")
             time.sleep(2)
     finally:
         shutil.rmtree(bekas, ignore_errors=True)
@@ -108,9 +98,9 @@ def buka_sesi(kod):
     mula, tamat = (datetime.datetime.fromisoformat(sesi[x]) for x in ("mula", "tamat"))
     kini = waktu_kini()
     if kini >= tamat.timestamp():
-        raise Berhenti(3, f"TAMAT. Tempoh penggunaan Agent 99 berakhir pada {tulis_waktu(tamat)}. Hubungi Sifubad.AI untuk akses seterusnya.")
+        raise Berhenti(3, f"TAMAT. Tempoh penggunaan Agent 999 berakhir pada {tulis_waktu(tamat)}. Hubungi Sifubad.AI untuk akses seterusnya.")
     if kini < mula.timestamp():
-        raise Berhenti(6, f"BELUM DIBUKA. Agent 99 dibuka pada {tulis_waktu(mula)}.")
+        raise Berhenti(6, f"BELUM DIBUKA. Agent 999 dibuka pada {tulis_waktu(mula)}.")
     # waktu mula dan tamat sebahagian daripada kunci: jika diubah, kit tidak boleh dibuka
     balut = hashlib.pbkdf2_hmac("sha256", "".join(kod.upper().split()).encode(), f"{sesi['garam']}|{sesi['mula']}|{sesi['tamat']}".encode(), 200_000)
     try:
@@ -120,82 +110,15 @@ def buka_sesi(kod):
     return kunci, tamat, tamat.timestamp() - kini
 
 
-def isi_kit(kunci, nama):
-    with open(os.path.join(RUMAH, "kit", nama), "rb") as f:
-        data = buka(kunci, f.read())
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as t:
-        return {m.name: t.extractfile(m).read() for m in t if m.isfile()}
-
-
-class Enjin(importlib.abc.MetaPathFinder, importlib.abc.Loader):
-    """Muat skrip enjin terus dari memori."""
-
-    def __init__(self, skrip, akar):
-        self.skrip, self.akar = skrip, akar
-
-    def find_spec(self, nama, path=None, target=None):
-        return importlib.util.spec_from_loader(nama, self) if nama in self.skrip else None
-
-    def create_module(self, spec):
-        return None
-
-    def exec_module(self, modul):
-        modul.__file__ = os.path.join(self.akar, "skrip", modul.__name__ + ".py")
-        exec(compile(self.skrip[modul.__name__], f"agent99/{modul.__name__}", "exec"), modul.__dict__)
-
-
-def jalankan_enjin(kunci, argumen):
-    fail = isi_kit(kunci, "enjin.kunci")
-    akar = tempfile.mkdtemp(prefix="agent99-")  # fon, muzik dan model sementara, dibuang selepas arahan selesai
-    atexit.register(shutil.rmtree, akar, ignore_errors=True)
-    skrip = {}
-    for nama, isi in fail.items():
-        if nama.startswith("skrip/"):
-            skrip[os.path.basename(nama)[:-3]] = isi
-            continue
-        ke = os.path.join(akar, nama)
-        os.makedirs(os.path.dirname(ke), exist_ok=True)
-        with open(ke, "wb") as f:
-            f.write(isi)
-    sys.dont_write_bytecode = True
-    sys.meta_path.insert(0, Enjin(skrip, akar))
-    sys.argv = ["agent99.py", *argumen]
-    import edit
-    edit.utama()
-
-
-def panduan(kunci, pilihan):
-    fail = {os.path.splitext(n)[0]: i.decode("utf-8") for n, i in isi_kit(kunci, "arahan.kunci").items() if n != "arahan.md"}
-    jenis = pilihan[0] if pilihan else ""
-    nama = "-".join([jenis, *pilihan[1:]]).lower()
-    if nama not in fail:
-        raise Berhenti(2, "Pilihan panduan: " + ", ".join(sorted(x.replace("-", " ", 1) for x in fail)))
-    print(fail[nama])
-
 
 def utama():
-    arahan = sys.argv[1] if len(sys.argv) > 1 else ""
-    if arahan not in ("mula", "status", "panduan", *ENJIN):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("mula", "status"):
         raise Berhenti(2, __doc__)
-    if arahan == "mula":
-        if len(sys.argv) < 3:
-            raise Berhenti(2, "Tulis kod selepas mula. Kod ada dalam Teks Pemuat daripada fasilitator.")
-        kod = "".join(sys.argv[2:])
-    elif os.path.exists(FAIL_KOD):
-        with open(FAIL_KOD, encoding="utf-8") as f:
-            kod = f.read()
-    else:
-        raise Berhenti(2, "Jalankan 'mula KOD' dahulu.")
-    kunci, tamat, baki = buka_sesi(kod)
-    print(f"DIBUKA | baki {tulis_baki(baki)} | tutup {tulis_waktu(tamat)}" + (" | Siapkan dan muat turun video sekarang." if baki < 1200 else ""), flush=True)
-    if arahan == "mula":
-        with open(os.open(FAIL_KOD, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
-            f.write(kod)
-        print("\n" + isi_kit(kunci, "arahan.kunci")["arahan.md"].decode("utf-8"))
-    elif arahan == "panduan":
-        panduan(kunci, sys.argv[2:])
-    elif arahan != "status":
-        jalankan_enjin(kunci, sys.argv[1:])
+    kunci, tamat, baki = buka_sesi("".join(sys.argv[2:]))
+    print(f"DIBUKA | baki {tulis_baki(baki)} | tutup {tulis_waktu(tamat)}" + (" | Serah dan muat turun instruction sekarang." if baki < 900 else ""), flush=True)
+    if sys.argv[1] == "mula":
+        with open(os.path.join(RUMAH, "kit", "arahan.kunci"), "rb") as f:
+            print("\n" + lzma.decompress(buka(kunci, f.read())).decode("utf-8"))
 
 
 if __name__ == "__main__":

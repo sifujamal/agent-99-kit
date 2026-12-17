@@ -1,22 +1,21 @@
-# agent-99-kit
+# Kit Agent 999: Agent Creator
 
-Kit **Agent 99: Editor Video** untuk usahawan. Edisi Sabah, Disember 2026.
-Tukar klip mentah dari telefon kepada video bisnes 9:16 yang siap terbit, bawah 60 saat, dalam 9 style.
+Agent yang membina agent. Tukar satu masalah bisnes kepada instruction agent AI yang sedia ditampal dalam Claude Project. Edisi Sabah, Disember 2026.
 
 ## Waktu dibuka
 
 | Dibuka | Ditutup | Tempoh |
 |---|---|---|
-| 11:41 pagi, 17 Disember 2026 | **3:41 petang, 17 Disember 2026** | 4 jam |
+| 12:45 tengah hari, 17 Disember 2026 | **3:41 petang, 17 Disember 2026** | 2 jam 56 minit |
 
-Waktu Malaysia. Kit ini berkunci masa. Selepas waktu tutup, arahan dan enjin tidak boleh dibuka lagi.
+Waktu Malaysia. Kit ini berkunci masa. Selepas waktu tutup, arahannya tidak boleh dibuka lagi.
 
 ## Cara guna untuk peserta
 
 1. Dapatkan **Teks Pemuat** daripada fasilitator.
 2. Cipta Project baharu dalam Claude. Tampal teks itu dalam Instructions.
-3. Buka chat baharu dalam Project itu, muat naik klip, kemudian taip `mula`.
-4. Muat turun video siap **sebelum waktu tutup**. Video anda kekal milik anda.
+3. Buka chat baharu dalam Project itu, kemudian taip `mula`.
+4. Muat turun instruction agent anda **sebelum waktu tutup**. Agent yang anda bina kekal milik anda.
 
 ## Jika ada masalah
 
@@ -25,17 +24,15 @@ Waktu Malaysia. Kit ini berkunci masa. Selepas waktu tutup, arahan dan enjin tid
 | `TAMAT` | Tempoh sudah berakhir |
 | `KOD SALAH` | Teks Pemuat tidak lengkap. Salin semula |
 | `TIADA SAMBUNGAN` | Akses rangkaian untuk pelaksanaan kod belum dihidupkan dalam tetapan Claude |
-| `Jalankan 'mula KOD' dahulu` | Ruang kerja sudah berganti. Taip `mula` semula |
 
 ## Isi
 
 | Fail | Isi |
 |---|---|
-| `agent99.py` | Pembuka kit. Semak waktu dan kunci sesi setiap kali dijalankan |
-| `kit/arahan.kunci` | Arahan agent dan panduan, dikunci |
-| `kit/enjin.kunci` | Enjin edit, fon, muzik dan model, dikunci |
+| `agent999.py` | Pembuka kit. Semak waktu dan kunci sesi setiap kali dijalankan |
+| `kit/arahan.kunci` | Arahan agent, dikunci |
 | `CLAUDE.md` | Nota untuk agent |
-| `LESEN.md` | Hak cipta dan lesen pihak ketiga |
+| `LESEN.md` | Hak cipta |
 
 Pembuka kit tidak menghantar data dan tidak memadam fail pengguna.
 
