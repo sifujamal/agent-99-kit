@@ -6,7 +6,7 @@ Agent yang membina agent. Tukar satu masalah bisnes kepada instruction agent AI 
 
 | Dibuka | Ditutup | Tempoh |
 |---|---|---|
-| 12:45 tengah hari, 17 Disember 2026 | **7:00 malam, 18 Disember 2026** | 30 jam 15 minit |
+| 12:45 tengah hari, 17 Disember 2026 | **11:59 malam, 22 Disember 2026** | 5 hari 11 jam 14 minit |
 
 Waktu Malaysia. Kit ini berkunci masa. Selepas waktu tutup, arahannya tidak boleh dibuka lagi.
 

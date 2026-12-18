@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.1 · 18 Dis 2026
+- Tempoh dilanjutkan 5 hari (18 hingga 22 Dis 2026). Kit ditutup 22 Dis 2026, 11:59 malam.
+- Teks Pemuat dan kod peserta kekal sama. Tiada apa-apa yang perlu ditampal semula.
+- Kunci sesi dipadam automatik selepas waktu tutup.
+
 ## v2.0 · 17 Dis 2026
 - Kit kini untuk Agent 999: Agent Creator. Arahan agent v1.2 (Edisi Kit).
 - Semakan status sebelum setiap balasan, supaya chat yang sudah berjalan turut berhenti selepas waktu tutup.
