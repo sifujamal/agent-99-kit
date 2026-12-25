@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2 · 25 Dis 2026
+- Akses khas tanpa had masa, dengan kod baharu.
+- Kod peserta Sabah kekal ditutup.
+- Jadual padam kunci automatik dibuang. Penutupan kini secara manual.
+
 ## v2.1 · 18 Dis 2026
 - Tempoh dilanjutkan 5 hari (18 hingga 22 Dis 2026). Kit ditutup 22 Dis 2026, 11:59 malam.
 - Teks Pemuat dan kod peserta kekal sama. Tiada apa-apa yang perlu ditampal semula.

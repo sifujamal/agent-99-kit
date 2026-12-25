@@ -4,11 +4,12 @@ Agent yang membina agent. Tukar satu masalah bisnes kepada instruction agent AI 
 
 ## Waktu dibuka
 
-| Dibuka | Ditutup | Tempoh |
-|---|---|---|
-| 12:45 tengah hari, 17 Disember 2026 | **11:59 malam, 22 Disember 2026** | 5 hari 11 jam 14 minit |
+| Akses | Status |
+|---|---|
+| Kod peserta Sabah | Ditutup 11:59 malam, 22 Disember 2026 |
+| Kod khas daripada Sifubad.AI | Dibuka tanpa had masa |
 
-Waktu Malaysia. Kit ini berkunci masa. Selepas waktu tutup, arahannya tidak boleh dibuka lagi.
+Waktu Malaysia. Tanpa kod yang sah, arahan kit tidak boleh dibuka.
 
 ## Cara guna untuk peserta
 
@@ -22,7 +23,7 @@ Waktu Malaysia. Kit ini berkunci masa. Selepas waktu tutup, arahannya tidak bole
 | Mesej | Maksud |
 |---|---|
 | `TAMAT` | Tempoh sudah berakhir |
-| `KOD SALAH` | Teks Pemuat tidak lengkap. Salin semula |
+| `KOD SALAH` | Teks Pemuat tidak lengkap, atau kod itu sudah ditutup |
 | `TIADA SAMBUNGAN` | Akses rangkaian untuk pelaksanaan kod belum dihidupkan dalam tetapan Claude |
 
 ## Isi

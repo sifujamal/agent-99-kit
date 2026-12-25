@@ -1,10 +1,6 @@
-# Padam kunci sesi apabila tempoh tamat. Kit sendiri sudah berhenti tepat pada waktunya; ini lapisan kedua.
+# Padam kunci sesi secara manual sahaja. Sesi semasa tiada tarikh tutup, jadi jadual automatik dibuang.
 name: Tutup sesi
 on:
-  schedule: # UTC. Bersamaan 12:00, 12:10 dan 12:40 tengah malam, 23 Dis waktu Malaysia
-    - cron: "0 16 22 12 *"
-    - cron: "10 16 22 12 *"
-    - cron: "40 16 22 12 *"
   workflow_dispatch:
 permissions:
   contents: write
