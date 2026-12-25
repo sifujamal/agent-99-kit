@@ -3,6 +3,7 @@
 ## v2.2 · 25 Dis 2026
 - Akses khas tanpa had masa, dengan kod baharu.
 - Kod peserta Sabah kekal ditutup.
+- Lesen dikemas kini: Farhana Catering ditambah.
 - Jadual padam kunci automatik dibuang. Penutupan kini secara manual.
 
 ## v2.1 · 18 Dis 2026

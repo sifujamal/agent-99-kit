@@ -39,4 +39,4 @@ Pembuka kit tidak menghantar data dan tidak memadam fail pengguna.
 
 ## Hak cipta
 
-Hak cipta Sifubad.AI. Untuk peserta AI Bootcamp Sabah Disember 2026 sahaja. Jangan salin, kongsi atau jual semula.
+Hak cipta Sifubad.AI. Untuk peserta AI Bootcamp Sabah Disember 2026 dan Farhana Catering sahaja. Jangan salin, kongsi atau jual semula.
